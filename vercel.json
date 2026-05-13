@@ -1,9 +1,9 @@
 {
   "rewrites": [
-    { "source": "/",           "destination": "/_stitch-prototype/home/index.html" },
-    { "source": "/dispensary", "destination": "/_stitch-prototype/dispensary/index.html" },
-    { "source": "/tattoo",     "destination": "/_stitch-prototype/tattoo/index.html" },
-    { "source": "/garage-grub","destination": "/_stitch-prototype/garage-grub/index.html" },
-    { "source": "/contact",    "destination": "/_stitch-prototype/contact/index.html" }
+    { "source": "/",            "destination": "/prototype/home/index.html" },
+    { "source": "/dispensary",  "destination": "/prototype/dispensary/index.html" },
+    { "source": "/tattoo",      "destination": "/prototype/tattoo/index.html" },
+    { "source": "/garage-grub", "destination": "/prototype/garage-grub/index.html" },
+    { "source": "/contact",     "destination": "/prototype/contact/index.html" }
   ]
 }
