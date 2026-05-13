@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>DOPE Tattoo Studio</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=DM+Sans:opsz,wght@9..40,400;9..40,700&amp;family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&amp;family=Syne:wght@400..800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "neon-lime": "#39FF14",
+                      "surface-charcoal": "#111111",
+                      "inverse-on-surface": "#313030",
+                      "surface-tint": "#2ae500",
+                      "surface-variant": "#353534",
+                      "background": "#131313",
+                      "on-error-container": "#ffdad6",
+                      "tertiary-fixed": "#f0dbff",
+                      "on-secondary-container": "#572000",
+                      "surface-bright": "#3a3939",
+                      "crimson-red": "#CC1B1B",
+                      "inverse-primary": "#106e00",
+                      "on-primary-fixed": "#022100",
+                      "surface-dim": "#131313",
+                      "on-primary": "#053900",
+                      "on-tertiary-fixed": "#2c0051",
+                      "secondary-fixed": "#ffdbcc",
+                      "on-secondary-fixed-variant": "#7a3000",
+                      "surface-container-lowest": "#0e0e0e",
+                      "on-surface": "#e5e2e1",
+                      "on-background": "#e5e2e1",
+                      "on-error": "#690005",
+                      "error-container": "#93000a",
+                      "surface-container": "#201f1f",
+                      "on-tertiary-fixed-variant": "#6800b4",
+                      "on-primary-fixed-variant": "#095300",
+                      "surface": "#131313",
+                      "secondary": "#ffb693",
+                      "on-tertiary-container": "#8827df",
+                      "error": "#ffb4ab",
+                      "deep-forest": "#1A5E00",
+                      "off-white": "#F0F0F0",
+                      "muted-grey": "#888888",
+                      "surface-container-high": "#2a2a2a",
+                      "logo-purple": "#8B2BE2",
+                      "on-secondary-fixed": "#351000",
+                      "secondary-container": "#fe6b00",
+                      "surface-container-highest": "#353534",
+                      "primary-container": "#39ff14",
+                      "outline": "#85967c",
+                      "on-surface-variant": "#baccb0",
+                      "on-secondary": "#561f00",
+                      "on-primary-container": "#107100",
+                      "primary": "#efffe3",
+                      "primary-fixed-dim": "#2ae500",
+                      "inverse-surface": "#e5e2e1",
+                      "on-tertiary": "#490081",
+                      "secondary-fixed-dim": "#ffb693",
+                      "background-black": "#0A0A0A",
+                      "surface-container-low": "#1c1b1b",
+                      "outline-variant": "#3c4b35",
+                      "tertiary-fixed-dim": "#dcb8ff",
+                      "primary-fixed": "#79ff5b",
+                      "tertiary-container": "#ecd5ff",
+                      "graffiti-orange": "#FF6B00",
+                      "tertiary": "#fff8fd"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "section-gap": "120px",
+                      "section-gap-mobile": "64px",
+                      "gutter": "24px",
+                      "base": "8px",
+                      "margin-safe": "32px"
+              },
+              "fontFamily": {
+                      "section-heading": [
+                              "Anton"
+                      ],
+                      "body-base": [
+                              "DM Sans"
+                      ],
+                      "hero-display": [
+                              "Syne"
+                      ],
+                      "section-heading-mobile": [
+                              "Anton"
+                      ],
+                      "label-mono": [
+                              "Space Mono"
+                      ],
+                      "body-lg": [
+                              "DM Sans"
+                      ]
+              },
+              "fontSize": {
+                      "section-heading": [
+                              "64px",
+                              {
+                                      "lineHeight": "110%",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "body-base": [
+                              "16px",
+                              {
+                                      "lineHeight": "160%",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "hero-display": [
+                              "120px",
+                              {
+                                      "lineHeight": "100%",
+                                      "letterSpacing": "-0.04em",
+                                      "fontWeight": "800"
+                              }
+                      ],
+                      "section-heading-mobile": [
+                              "42px",
+                              {
+                                      "lineHeight": "110%",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "label-mono": [
+                              "14px",
+                              {
+                                      "lineHeight": "120%",
+                                      "letterSpacing": "0.1em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "body-lg": [
+                              "20px",
+                              {
+                                      "lineHeight": "160%",
+                                      "fontWeight": "400"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+      </script>
+<style>
+          .noise-overlay {
+              position: fixed;
+              top: 0;
+              left: 0;
+              width: 100vw;
+              height: 100vh;
+              pointer-events: none;
+              z-index: 9999;
+              background-image: url('data:image/svg+xml,%3Csvg viewBox=%220 0 200 200%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cfilter id=%22noiseFilter%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.65%22 numOctaves=%223%22 stitchTiles=%22stitch%22/%3E%3C/filter%3E%3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23noiseFilter)%22 opacity=%220.05%22/%3E%3C/svg%3E');
+          }
+          .glow-neon-lime:hover {
+              box-shadow: 0 0 15px #39FF14;
+          }
+          .ticker-track {
+              display: flex;
+              width: max-content;
+              animation: scroll 20s linear infinite;
+          }
+          @keyframes scroll {
+              0% { transform: translateX(0); }
+              100% { transform: translateX(-50%); }
+          }
+      </style>
+</head>
+<body class="bg-background text-off-white font-body-base antialiased relative overflow-x-hidden pt-20">
+<div class="noise-overlay"></div>
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-margin-safe h-20 w-full bg-background/95 backdrop-blur-sm shadow-[0_0_15px_#39FF14] border-b-2 border-neon-lime bg-background dark:bg-background">
+<div class="font-section-heading text-section-heading-mobile text-neon-lime italic">DOPE</div>
+<nav class="hidden md:flex gap-8 font-section-heading text-body-lg uppercase tracking-wider">
+<a class="text-off-white hover:text-neon-lime transition-colors" href="#">Dispensary</a>
+<a class="text-neon-lime font-bold border-b-2 border-neon-lime pb-1" href="#">Tattoo</a>
+<a class="text-off-white hover:text-neon-lime transition-colors" href="#">Kitchen</a>
+<a class="text-off-white hover:text-neon-lime transition-colors" href="#">Flash</a>
+<a class="text-off-white hover:text-neon-lime transition-colors" href="#">Location</a>
+</nav>
+<button class="hidden md:block bg-neon-lime text-background-black font-label-mono text-label-mono px-6 py-3 border-2 border-neon-lime hover:glow-neon-lime transition-all duration-300 Active: scale-95 duration-100 uppercase">
+            Book Now
+        </button>
+<button class="md:hidden text-neon-lime p-2">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</header>
+<main>
+<!-- Hero Section -->
+<section class="relative min-h-[819px] flex flex-col justify-end pb-section-gap px-margin-safe bg-surface-charcoal overflow-hidden">
+<div class="absolute inset-0 z-0">
+<img alt="Tattoo Studio Interior" class="w-full h-full object-cover opacity-30 grayscale mix-blend-luminosity" data-alt="A gritty, high-contrast photograph of an underground tattoo studio in Cape Town. The scene is illuminated by harsh, moody lighting with deep black shadows and intense neon green accents. A tattoo artist is silhouetted against a glowing lightbox, surrounded by raw, brutalist concrete walls covered in rough street art and vintage flash sheets. The atmosphere is raw, unapologetic, and crackling with creative energy." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAsNDYf0xBuIZtkIQCfZQc4S3INszSDy4Z4EyeMi5vWdKEi9Ud1PUPrQ5meW36jUclfjW0bUlMDjN6qV617BQQpLlER-BLG4oz-KMdlv-fXJ_SMf6WIr5WEmDoodHnzJWAgsUldh0_-8JX_LAQG3czEIBsIS9l-7wMCRUA-0I1VJ2jCpcgODlFKkwOqEjo22qjjw46SrfhhfiMWSENadSR5FKQIvbRpeb2Y3EEGdfL5Rkl8z9QRSyVe9SC711uUWbxEmpwpabTbQA4R"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background to-transparent"></div>
+</div>
+<div class="relative z-10 max-w-4xl pt-section-gap-mobile">
+<h1 class="font-hero-display text-hero-display text-off-white uppercase mb-6 drop-shadow-lg">INK <br/><span class="text-neon-lime">SYNDICATE</span></h1>
+<p class="font-body-lg text-body-lg text-muted-grey max-w-2xl mb-8 border-l-4 border-neon-lime pl-4">Raw street-style ink. No corporate polish. Our resident artists bring the Observatory underground straight to your skin.</p>
+<div class="flex gap-4">
+<button class="bg-neon-lime text-surface-charcoal font-label-mono text-label-mono px-8 py-4 border-2 border-neon-lime hover:glow-neon-lime transition-all uppercase shadow-[0_0_10px_#39FF14]">
+                        Meet The Artists
+                    </button>
+<button class="bg-transparent text-neon-lime font-label-mono text-label-mono px-8 py-4 border-2 border-neon-lime hover:bg-neon-lime hover:text-surface-charcoal transition-all uppercase">
+                        View Flash
+                    </button>
+</div>
+</div>
+<!-- Brutalist Badge/Sticker -->
+<div class="absolute top-1/4 right-1/4 rotate-[12deg] bg-graffiti-orange text-background-black font-section-heading text-section-heading-mobile px-4 py-2 border-4 border-background-black shadow-lg z-20 hidden md:block">
+                WALK-INS WELCOME
+            </div>
+</section>
+<!-- Flash Fridays Promo Ticker -->
+<div class="w-full bg-neon-lime overflow-hidden border-y-4 border-surface-charcoal py-3">
+<div class="ticker-track font-section-heading text-section-heading-mobile text-surface-charcoal uppercase whitespace-nowrap">
+<span class="px-8">FLASH FRIDAYS R420</span> <span class="px-8">•</span>
+<span class="px-8">FLASH FRIDAYS R420</span> <span class="px-8">•</span>
+<span class="px-8">FLASH FRIDAYS R420</span> <span class="px-8">•</span>
+<span class="px-8">FLASH FRIDAYS R420</span> <span class="px-8">•</span>
+<span class="px-8">FLASH FRIDAYS R420</span> <span class="px-8">•</span>
+<span class="px-8">FLASH FRIDAYS R420</span> <span class="px-8">•</span>
+<span class="px-8">FLASH FRIDAYS R420</span> <span class="px-8">•</span>
+<span class="px-8">FLASH FRIDAYS R420</span> <span class="px-8">•</span>
+</div>
+</div>
+<!-- Artist Profiles (Asymmetric Grid) -->
+<section class="py-section-gap px-margin-safe max-w-7xl mx-auto">
+<h2 class="font-section-heading text-section-heading text-off-white uppercase mb-16 border-b-2 border-surface-variant pb-4">The Lineup</h2>
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter items-center mb-section-gap">
+<div class="md:col-span-5 md:col-start-2 relative">
+<img alt="Artist 1" class="w-full h-auto border-2 border-surface-variant grayscale hover:grayscale-0 transition-all duration-500" data-alt="A gritty portrait of a heavily tattooed tattoo artist working in a dimly lit, brutalist studio. The lighting is high-contrast, featuring deep shadows and a vivid neon lime green backlight that creates a striking rim light effect. The atmosphere is edgy and raw, embodying an underground street culture aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCFUfXFgsf2ynqMRj0R-6olLG5vvHwoZpfCCfDIknfZtHhHHxMP2F_htEiQAID7Ywlw2rmzsEMrYf5DcQETj9YatdNIUeEZL7d0Ivtde1v5WcXzKj56KEgV-23X5XKYQypBe5eguAFEpKxR1m8xMG492F600WyMQFICNPkbuAbU139rMczZlUF7mH_KzoiqPgLDFLQOkO3MkYuW-93XWxpus8f_avpNJgnqlVXfIi7CCygFDTTeA2d4RGL_u0RtuLqSOBdeq7PvKP8c"/>
+<div class="absolute -bottom-6 -right-6 bg-surface-charcoal border-2 border-neon-lime p-4 rotate-[-3deg] hidden md:block">
+<span class="font-label-mono text-label-mono text-neon-lime uppercase">@skintones</span>
+</div>
+</div>
+<div class="md:col-span-4 md:col-start-8">
+<h3 class="font-section-heading text-section-heading-mobile text-off-white uppercase mb-2">Jax "Bones"</h3>
+<p class="font-label-mono text-label-mono text-graffiti-orange mb-4 uppercase">Blackwork &amp; Ignorant Style</p>
+<p class="font-body-base text-body-base text-muted-grey mb-6">Specializing in heavy blackwork and raw, ignorant style pieces. Jax brings a chaotic, hand-drawn energy to the skin, pulling inspiration from 90s skate graphics and local street art.</p>
+<a class="inline-flex items-center gap-2 font-label-mono text-label-mono text-neon-lime hover:text-off-white transition-colors uppercase border-b-2 border-neon-lime pb-1" href="#">
+                        View Portfolio <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</a>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter items-center">
+<div class="md:col-span-4 md:col-start-2 order-2 md:order-1">
+<h3 class="font-section-heading text-section-heading-mobile text-off-white uppercase mb-2">Zara V.</h3>
+<p class="font-label-mono text-label-mono text-logo-purple mb-4 uppercase">Neo-Traditional &amp; Anime</p>
+<p class="font-body-base text-body-base text-muted-grey mb-6">Vibrant colors and bold lines. Zara mixes classic neo-traditional techniques with aggressive anime aesthetics. Expect high-impact visuals that pop off the skin.</p>
+<a class="inline-flex items-center gap-2 font-label-mono text-label-mono text-neon-lime hover:text-off-white transition-colors uppercase border-b-2 border-neon-lime pb-1" href="#">
+                        View Portfolio <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</a>
+</div>
+<div class="md:col-span-5 md:col-start-7 relative order-1 md:order-2 mb-8 md:mb-0">
+<img alt="Artist 2" class="w-full h-auto border-2 border-surface-variant grayscale hover:grayscale-0 transition-all duration-500 md:-translate-y-8" data-alt="A moody, high-contrast image of a female tattoo artist adjusting her machine in a dark, brutalist studio. The scene is lit by a harsh, cool white spotlight with secondary neon lime green ambient light spilling from the background. The aesthetic is raw, underground, and heavily textured, focusing on the grit of the creative process." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC3zMv--DFak3c0zoyaFgCFHaJmsg40BCpp-CBjINFcV7f79L90cmrUqqWLje0eaHXCOYHs4_ecir-aNdZ4LWQYsoAfI7JsaS6sz5E9TBRvnf0PM-icDRnqOhPIcJ0jTUuOVb-5rGwk1KTKAN21KJE9loWkEEd4uAFr1r2nKUpjUzt5Z4p6sEtTyfnRcffeppsS4GpZCgosdvcAgQbVTl7XrXbv6sa1rgkRvWFAHG5gxzUfuFj8Jom9vjC5ahda2dg3_ymGklY4K6m4"/>
+<div class="absolute top-4 -left-6 bg-surface-charcoal border-2 border-logo-purple p-4 rotate-[4deg] hidden md:block">
+<span class="font-label-mono text-label-mono text-logo-purple uppercase">@zara_ink</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Booking Form (Bento Style) -->
+<section class="py-section-gap px-margin-safe bg-surface-container-low">
+<div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12">
+<div>
+<h2 class="font-section-heading text-section-heading text-neon-lime uppercase mb-6 leading-none">Get <br/>Inked</h2>
+<p class="font-body-base text-body-base text-muted-grey mb-8">Fill out the form to request a consultation. Be specific about placement, size, and style. We'll hit you back to confirm availability.</p>
+<div class="bg-surface-charcoal p-6 border-l-4 border-graffiti-orange">
+<h4 class="font-label-mono text-label-mono text-off-white uppercase mb-2">Deposit Policy</h4>
+<p class="font-body-base text-body-base text-muted-grey text-sm">A non-refundable R500 deposit is required to secure all bookings and secure drawing time.</p>
+</div>
+</div>
+<form class="bg-surface-charcoal border-2 border-surface-variant p-8 relative">
+<!-- Form Decorative Tape -->
+<div class="absolute -top-3 left-1/2 -translate-x-1/2 w-24 h-6 bg-surface-variant/80 rotate-[-2deg]"></div>
+<div class="space-y-6">
+<div>
+<label class="block font-label-mono text-label-mono text-muted-grey uppercase mb-2">Name</label>
+<input class="w-full bg-background border-0 border-b-2 border-surface-variant text-off-white font-body-base focus:ring-0 focus:border-neon-lime focus:shadow-[0_4px_15px_-3px_rgba(57,255,20,0.3)] transition-all px-0 py-2" type="text"/>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div>
+<label class="block font-label-mono text-label-mono text-muted-grey uppercase mb-2">Email</label>
+<input class="w-full bg-background border-0 border-b-2 border-surface-variant text-off-white font-body-base focus:ring-0 focus:border-neon-lime transition-all px-0 py-2" type="email"/>
+</div>
+<div>
+<label class="block font-label-mono text-label-mono text-muted-grey uppercase mb-2">IG Handle</label>
+<input class="w-full bg-background border-0 border-b-2 border-surface-variant text-off-white font-body-base focus:ring-0 focus:border-neon-lime transition-all px-0 py-2" type="text"/>
+</div>
+</div>
+<div>
+<label class="block font-label-mono text-label-mono text-muted-grey uppercase mb-2">Artist Preference</label>
+<select class="w-full bg-background border-0 border-b-2 border-surface-variant text-off-white font-body-base focus:ring-0 focus:border-neon-lime transition-all px-0 py-2">
+<option class="bg-surface-charcoal text-off-white">No Preference</option>
+<option class="bg-surface-charcoal text-off-white">Jax "Bones"</option>
+<option class="bg-surface-charcoal text-off-white">Zara V.</option>
+</select>
+</div>
+<div>
+<label class="block font-label-mono text-label-mono text-muted-grey uppercase mb-2">Idea Description</label>
+<textarea class="w-full bg-background border-2 border-surface-variant text-off-white font-body-base focus:ring-0 focus:border-neon-lime p-3 transition-all" placeholder="Size, placement, style..." rows="4"></textarea>
+</div>
+<button class="w-full bg-neon-lime text-background-black font-label-mono text-label-mono py-4 border-2 border-neon-lime hover:glow-neon-lime transition-all uppercase mt-4" type="submit">
+                            Submit Enquiry
+                        </button>
+</div>
+</form>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-charcoal dark:bg-background-black full-width bottom-0 border-t-4 border-surface-variant">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter px-margin-safe py-section-gap-mobile w-full max-w-7xl mx-auto">
+<div class="font-section-heading text-body-lg text-neon-lime">
+                DOPE
+            </div>
+<div class="flex flex-col gap-4">
+<nav class="flex flex-col gap-2 font-label-mono text-label-mono uppercase">
+<a class="text-muted-grey hover:text-off-white hover:text-graffiti-orange transition-colors focus:outline-none focus:ring-2 focus:ring-neon-lime" href="#">Privacy</a>
+<a class="text-muted-grey hover:text-off-white hover:text-graffiti-orange transition-colors focus:outline-none focus:ring-2 focus:ring-neon-lime" href="#">Terms</a>
+<a class="text-muted-grey hover:text-off-white hover:text-graffiti-orange transition-colors focus:outline-none focus:ring-2 focus:ring-neon-lime" href="#">Safety</a>
+<a class="text-muted-grey hover:text-off-white hover:text-graffiti-orange transition-colors focus:outline-none focus:ring-2 focus:ring-neon-lime" href="#">Contact</a>
+</nav>
+</div>
+<div class="font-label-mono text-label-mono uppercase text-muted-grey md:text-right">
+                © DOPE CAPE TOWN - NO UNDER 18S ALLOWED
+            </div>
+</div>
+</footer>
+</body></html>

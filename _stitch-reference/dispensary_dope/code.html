@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>DOPE - Dispensary</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=DM+Sans:opsz,wght@9..40,400;9..40,700&amp;family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&amp;family=Syne:wght@400..800&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "neon-lime": "#39FF14",
+                      "surface-charcoal": "#111111",
+                      "inverse-on-surface": "#313030",
+                      "surface-tint": "#2ae500",
+                      "surface-variant": "#353534",
+                      "background": "#131313",
+                      "on-error-container": "#ffdad6",
+                      "tertiary-fixed": "#f0dbff",
+                      "on-secondary-container": "#572000",
+                      "surface-bright": "#3a3939",
+                      "crimson-red": "#CC1B1B",
+                      "inverse-primary": "#106e00",
+                      "on-primary-fixed": "#022100",
+                      "surface-dim": "#131313",
+                      "on-primary": "#053900",
+                      "on-tertiary-fixed": "#2c0051",
+                      "secondary-fixed": "#ffdbcc",
+                      "on-secondary-fixed-variant": "#7a3000",
+                      "surface-container-lowest": "#0e0e0e",
+                      "on-surface": "#e5e2e1",
+                      "on-background": "#e5e2e1",
+                      "on-error": "#690005",
+                      "error-container": "#93000a",
+                      "surface-container": "#201f1f",
+                      "on-tertiary-fixed-variant": "#6800b4",
+                      "on-primary-fixed-variant": "#095300",
+                      "surface": "#131313",
+                      "secondary": "#ffb693",
+                      "on-tertiary-container": "#8827df",
+                      "error": "#ffb4ab",
+                      "deep-forest": "#1A5E00",
+                      "off-white": "#F0F0F0",
+                      "muted-grey": "#888888",
+                      "surface-container-high": "#2a2a2a",
+                      "logo-purple": "#8B2BE2",
+                      "on-secondary-fixed": "#351000",
+                      "secondary-container": "#fe6b00",
+                      "surface-container-highest": "#353534",
+                      "primary-container": "#39ff14",
+                      "outline": "#85967c",
+                      "on-surface-variant": "#baccb0",
+                      "on-secondary": "#561f00",
+                      "on-primary-container": "#107100",
+                      "primary": "#efffe3",
+                      "primary-fixed-dim": "#2ae500",
+                      "inverse-surface": "#e5e2e1",
+                      "on-tertiary": "#490081",
+                      "secondary-fixed-dim": "#ffb693",
+                      "background-black": "#0A0A0A",
+                      "surface-container-low": "#1c1b1b",
+                      "outline-variant": "#3c4b35",
+                      "tertiary-fixed-dim": "#dcb8ff",
+                      "primary-fixed": "#79ff5b",
+                      "tertiary-container": "#ecd5ff",
+                      "graffiti-orange": "#FF6B00",
+                      "tertiary": "#fff8fd"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "section-gap": "120px",
+                      "section-gap-mobile": "64px",
+                      "gutter": "24px",
+                      "base": "8px",
+                      "margin-safe": "32px"
+              },
+              "fontFamily": {
+                      "section-heading": [
+                              "Anton"
+                      ],
+                      "body-base": [
+                              "DM Sans"
+                      ],
+                      "hero-display": [
+                              "Syne"
+                      ],
+                      "section-heading-mobile": [
+                              "Anton"
+                      ],
+                      "label-mono": [
+                              "Space Mono"
+                      ],
+                      "body-lg": [
+                              "DM Sans"
+                      ]
+              },
+              "fontSize": {
+                      "section-heading": [
+                              "64px",
+                              {
+                                      "lineHeight": "110%",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "body-base": [
+                              "16px",
+                              {
+                                      "lineHeight": "160%",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "hero-display": [
+                              "120px",
+                              {
+                                      "lineHeight": "100%",
+                                      "letterSpacing": "-0.04em",
+                                      "fontWeight": "800"
+                              }
+                      ],
+                      "section-heading-mobile": [
+                              "42px",
+                              {
+                                      "lineHeight": "110%",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "label-mono": [
+                              "14px",
+                              {
+                                      "lineHeight": "120%",
+                                      "letterSpacing": "0.1em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "body-lg": [
+                              "20px",
+                              {
+                                      "lineHeight": "160%",
+                                      "fontWeight": "400"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+    </script>
+<style>
+        /* Grain & Texture Overlay */
+        .noise-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 9999;
+            opacity: 0.05;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        }
+
+        /* Tooltip logic */
+        .has-tooltip:hover .tooltip {
+            visibility: visible;
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="bg-background text-off-white font-body-base antialiased min-h-screen flex flex-col relative selection:bg-neon-lime selection:text-background-black">
+<div class="noise-overlay"></div>
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-background/95 backdrop-blur-sm border-b-2 border-neon-lime shadow-[0_0_15px_#39FF14]">
+<nav class="flex justify-between items-center px-margin-safe h-20 w-full">
+<div class="font-section-heading text-section-heading-mobile text-neon-lime italic">
+                DOPE
+            </div>
+<ul class="hidden md:flex gap-gutter items-center">
+<li><a class="font-section-heading text-body-lg uppercase tracking-wider text-neon-lime font-bold border-b-2 border-neon-lime pb-1 hover:glow-neon-lime transition-all duration-300" href="#">Dispensary</a></li>
+<li><a class="font-section-heading text-body-lg uppercase tracking-wider text-off-white hover:text-neon-lime transition-colors hover:glow-neon-lime transition-all duration-300" href="#">Tattoo</a></li>
+<li><a class="font-section-heading text-body-lg uppercase tracking-wider text-off-white hover:text-neon-lime transition-colors hover:glow-neon-lime transition-all duration-300" href="#">Kitchen</a></li>
+<li><a class="font-section-heading text-body-lg uppercase tracking-wider text-off-white hover:text-neon-lime transition-colors hover:glow-neon-lime transition-all duration-300" href="#">Flash</a></li>
+<li><a class="font-section-heading text-body-lg uppercase tracking-wider text-off-white hover:text-neon-lime transition-colors hover:glow-neon-lime transition-all duration-300" href="#">Location</a></li>
+</ul>
+<button class="font-section-heading text-body-lg uppercase tracking-wider bg-neon-lime text-background-black px-6 py-2 border-2 border-neon-lime hover:bg-background hover:text-neon-lime transition-all duration-300 shadow-[0_0_10px_#39FF14]">
+                Book Now
+            </button>
+</nav>
+</header>
+<main class="flex-grow pt-32 pb-section-gap px-margin-safe max-w-7xl mx-auto w-full">
+<!-- Header & Filters -->
+<div class="flex flex-col md:flex-row justify-between items-end mb-12 border-b-2 border-surface-variant pb-6">
+<div>
+<h1 class="font-hero-display text-hero-display text-off-white uppercase leading-none mb-4">THE<br/><span class="text-neon-lime">STASH</span></h1>
+<p class="font-label-mono text-label-mono text-muted-grey uppercase tracking-widest max-w-md">Premium cuts. Raw genetics. Welcome to the underground.</p>
+</div>
+<div class="flex gap-4 mt-8 md:mt-0">
+<button class="font-label-mono text-label-mono uppercase px-4 py-2 border-2 border-logo-purple text-logo-purple hover:bg-logo-purple hover:text-off-white transition-colors duration-200">
+                    Indica
+                </button>
+<button class="font-label-mono text-label-mono uppercase px-4 py-2 border-2 border-graffiti-orange text-graffiti-orange hover:bg-graffiti-orange hover:text-background-black transition-colors duration-200">
+                    Sativa
+                </button>
+<button class="font-label-mono text-label-mono uppercase px-4 py-2 border-2 border-neon-lime text-neon-lime hover:bg-neon-lime hover:text-background-black transition-colors duration-200">
+                    Hybrid
+                </button>
+</div>
+</div>
+<!-- Product Grid (Asymmetric/Brutalist feel) -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-12">
+<!-- Product Card 1 (Indica) -->
+<article class="bg-surface-charcoal border-t-2 border-neon-lime p-6 flex flex-col group relative overflow-hidden">
+<div class="absolute top-0 right-0 p-4 z-10 pointer-events-none">
+<div class="w-16 h-8 border-2 border-logo-purple flex items-center justify-center rotate-3 bg-background-black/80 backdrop-blur-sm">
+<span class="font-label-mono text-[10px] text-logo-purple uppercase font-bold">INDICA</span>
+</div>
+</div>
+<div class="w-full aspect-square bg-background-black mb-6 relative overflow-hidden border-2 border-surface-variant group-hover:border-neon-lime transition-colors duration-300">
+<img class="object-cover w-full h-full opacity-80 group-hover:opacity-100 group-hover:scale-105 transition-all duration-500 mix-blend-luminosity hover:mix-blend-normal" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAn4epPG9Uu-cGLEQaihzDbctc1jJeNKjlIdoL63grKbOd7LN7wtYrtr4A947EFdIarFdzXshhtWXFiAuDAoGqIT6lTkM8SoTiYc45lRJfwip_ubik-UjyrhMVqWZgiSC9YiMOm-JoueYa1aGAKCEJCJlQuVn4OTENOPZO7caoKAwFqD5eB4-EemDn6C8YQUtj_3v4xMmY_79i3KYSOzVwEZ7bIAeAGS3n-gi6lx57e_E-oFiBZC-WtjMT1MfiixqyqjuHuZ0epu9aU"/>
+</div>
+<div class="flex-grow">
+<h2 class="font-section-heading-mobile text-section-heading-mobile text-off-white uppercase leading-tight mb-2 group-hover:text-neon-lime transition-colors">Purple Haze</h2>
+<p class="font-body-base text-body-base text-muted-grey mb-6">Deep relaxation. Earthy undertones. Night-time essential.</p>
+</div>
+<div class="flex items-center justify-between mt-auto pt-4 border-t-2 border-surface-variant">
+<span class="font-label-mono text-body-lg text-off-white">R 250 <span class="text-[12px] text-muted-grey">/g</span></span>
+<div class="relative has-tooltip inline-block">
+<button class="font-label-mono text-label-mono uppercase px-4 py-2 border-2 border-muted-grey text-muted-grey cursor-not-allowed bg-surface-variant/30 flex items-center gap-2" disabled="">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">shopping_cart</span>
+                            ADD
+                        </button>
+<div class="tooltip invisible opacity-0 absolute bottom-full right-0 mb-2 w-48 bg-neon-lime text-background-black font-label-mono text-[10px] p-2 text-center uppercase tracking-wider border border-background transition-all duration-200 transform translate-y-2 z-20">
+                            Online ordering coming soon
+                        </div>
+</div>
+</div>
+</article>
+<!-- Product Card 2 (Sativa) -->
+<article class="bg-surface-charcoal border-t-2 border-neon-lime p-6 flex flex-col group relative overflow-hidden translate-y-0 md:translate-y-8">
+<div class="absolute top-0 left-0 p-4 z-10 pointer-events-none">
+<div class="w-16 h-8 border-2 border-graffiti-orange flex items-center justify-center -rotate-6 bg-background-black/80 backdrop-blur-sm">
+<span class="font-label-mono text-[10px] text-graffiti-orange uppercase font-bold">SATIVA</span>
+</div>
+</div>
+<div class="w-full aspect-[4/5] bg-background-black mb-6 relative overflow-hidden border-2 border-surface-variant group-hover:border-neon-lime transition-colors duration-300">
+<img class="object-cover w-full h-full opacity-80 group-hover:opacity-100 group-hover:scale-105 transition-all duration-500 mix-blend-luminosity hover:mix-blend-normal" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAn4epPG9Uu-cGLEQaihzDbctc1jJeNKjlIdoL63grKbOd7LN7wtYrtr4A947EFdIarFdzXshhtWXFiAuDAoGqIT6lTkM8SoTiYc45lRJfwip_ubik-UjyrhMVqWZgiSC9YiMOm-JoueYa1aGAKCEJCJlQuVn4OTENOPZO7caoKAwFqD5eB4-EemDn6C8YQUtj_3v4xMmY_79i3KYSOzVwEZ7bIAeAGS3n-gi6lx57e_E-oFiBZC-WtjMT1MfiixqyqjuHuZ0epu9aU"/>
+</div>
+<div class="flex-grow">
+<h2 class="font-section-heading-mobile text-section-heading-mobile text-off-white uppercase leading-tight mb-2 group-hover:text-neon-lime transition-colors">Sour Diesel</h2>
+<p class="font-body-base text-body-base text-muted-grey mb-6">High energy. Pungent diesel aroma. Creative fuel.</p>
+</div>
+<div class="flex items-center justify-between mt-auto pt-4 border-t-2 border-surface-variant">
+<span class="font-label-mono text-body-lg text-off-white">R 320 <span class="text-[12px] text-muted-grey">/g</span></span>
+<div class="relative has-tooltip inline-block">
+<button class="font-label-mono text-label-mono uppercase px-4 py-2 border-2 border-muted-grey text-muted-grey cursor-not-allowed bg-surface-variant/30 flex items-center gap-2" disabled="">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">shopping_cart</span>
+                            ADD
+                        </button>
+<div class="tooltip invisible opacity-0 absolute bottom-full right-0 mb-2 w-48 bg-neon-lime text-background-black font-label-mono text-[10px] p-2 text-center uppercase tracking-wider border border-background transition-all duration-200 transform translate-y-2 z-20">
+                            Online ordering coming soon
+                        </div>
+</div>
+</div>
+</article>
+<!-- Product Card 3 (Hybrid) -->
+<article class="bg-surface-charcoal border-t-2 border-neon-lime p-6 flex flex-col group relative overflow-hidden">
+<div class="absolute top-0 right-0 p-4 z-10 pointer-events-none">
+<div class="w-16 h-8 border-2 border-neon-lime flex items-center justify-center rotate-2 bg-background-black/80 backdrop-blur-sm">
+<span class="font-label-mono text-[10px] text-neon-lime uppercase font-bold">HYBRID</span>
+</div>
+</div>
+<div class="w-full aspect-square bg-background-black mb-6 relative overflow-hidden border-2 border-surface-variant group-hover:border-neon-lime transition-colors duration-300">
+<img class="object-cover w-full h-full opacity-80 group-hover:opacity-100 group-hover:scale-105 transition-all duration-500 mix-blend-luminosity hover:mix-blend-normal" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAn4epPG9Uu-cGLEQaihzDbctc1jJeNKjlIdoL63grKbOd7LN7wtYrtr4A947EFdIarFdzXshhtWXFiAuDAoGqIT6lTkM8SoTiYc45lRJfwip_ubik-UjyrhMVqWZgiSC9YiMOm-JoueYa1aGAKCEJCJlQuVn4OTENOPZO7caoKAwFqD5eB4-EemDn6C8YQUtj_3v4xMmY_79i3KYSOzVwEZ7bIAeAGS3n-gi6lx57e_E-oFiBZC-WtjMT1MfiixqyqjuHuZ0epu9aU"/>
+</div>
+<div class="flex-grow">
+<h2 class="font-section-heading-mobile text-section-heading-mobile text-off-white uppercase leading-tight mb-2 group-hover:text-neon-lime transition-colors">Gelato #33</h2>
+<p class="font-body-base text-body-base text-muted-grey mb-6">Balanced euphoria. Sweet dessert notes. Crowd favorite.</p>
+</div>
+<div class="flex items-center justify-between mt-auto pt-4 border-t-2 border-surface-variant">
+<span class="font-label-mono text-body-lg text-off-white">R 280 <span class="text-[12px] text-muted-grey">/g</span></span>
+<div class="relative has-tooltip inline-block">
+<button class="font-label-mono text-label-mono uppercase px-4 py-2 border-2 border-muted-grey text-muted-grey cursor-not-allowed bg-surface-variant/30 flex items-center gap-2" disabled="">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">shopping_cart</span>
+                            ADD
+                        </button>
+<div class="tooltip invisible opacity-0 absolute bottom-full right-0 mb-2 w-48 bg-neon-lime text-background-black font-label-mono text-[10px] p-2 text-center uppercase tracking-wider border border-background transition-all duration-200 transform translate-y-2 z-20">
+                            Online ordering coming soon
+                        </div>
+</div>
+</div>
+</article>
+<!-- Product Card 4 (Indica) -->
+<article class="bg-surface-charcoal border-t-2 border-neon-lime p-6 flex flex-col group relative overflow-hidden translate-y-0 md:-translate-y-4">
+<div class="absolute bottom-24 right-0 p-4 z-10 pointer-events-none">
+<div class="w-16 h-8 border-2 border-logo-purple flex items-center justify-center -rotate-12 bg-background-black/80 backdrop-blur-sm">
+<span class="font-label-mono text-[10px] text-logo-purple uppercase font-bold">INDICA</span>
+</div>
+</div>
+<div class="w-full aspect-[4/3] bg-background-black mb-6 relative overflow-hidden border-2 border-surface-variant group-hover:border-neon-lime transition-colors duration-300">
+<img class="object-cover w-full h-full opacity-80 group-hover:opacity-100 group-hover:scale-105 transition-all duration-500 mix-blend-luminosity hover:mix-blend-normal" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAn4epPG9Uu-cGLEQaihzDbctc1jJeNKjlIdoL63grKbOd7LN7wtYrtr4A947EFdIarFdzXshhtWXFiAuDAoGqIT6lTkM8SoTiYc45lRJfwip_ubik-UjyrhMVqWZgiSC9YiMOm-JoueYa1aGAKCEJCJlQuVn4OTENOPZO7caoKAwFqD5eB4-EemDn6C8YQUtj_3v4xMmY_79i3KYSOzVwEZ7bIAeAGS3n-gi6lx57e_E-oFiBZC-WtjMT1MfiixqyqjuHuZ0epu9aU"/>
+</div>
+<div class="flex-grow">
+<h2 class="font-section-heading-mobile text-section-heading-mobile text-off-white uppercase leading-tight mb-2 group-hover:text-neon-lime transition-colors">Granddaddy Purp</h2>
+<p class="font-body-base text-body-base text-muted-grey mb-6">Heavy hitter. Berry and grape aromas. Couch-lock guaranteed.</p>
+</div>
+<div class="flex items-center justify-between mt-auto pt-4 border-t-2 border-surface-variant">
+<span class="font-label-mono text-body-lg text-off-white">R 260 <span class="text-[12px] text-muted-grey">/g</span></span>
+<div class="relative has-tooltip inline-block">
+<button class="font-label-mono text-label-mono uppercase px-4 py-2 border-2 border-muted-grey text-muted-grey cursor-not-allowed bg-surface-variant/30 flex items-center gap-2" disabled="">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">shopping_cart</span>
+                            ADD
+                        </button>
+<div class="tooltip invisible opacity-0 absolute bottom-full right-0 mb-2 w-48 bg-neon-lime text-background-black font-label-mono text-[10px] p-2 text-center uppercase tracking-wider border border-background transition-all duration-200 transform translate-y-2 z-20">
+                            Online ordering coming soon
+                        </div>
+</div>
+</div>
+</article>
+</div>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-charcoal dark:bg-background-black full-width bottom-0 border-t-4 border-surface-variant">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter px-margin-safe py-section-gap-mobile w-full max-w-7xl mx-auto items-center">
+<div class="font-section-heading text-body-lg text-neon-lime text-center md:text-left">
+                DOPE
+            </div>
+<div class="flex flex-wrap justify-center gap-6 font-label-mono text-label-mono uppercase">
+<a class="text-muted-grey hover:text-off-white hover:text-graffiti-orange transition-colors focus:outline-none focus:ring-2 focus:ring-neon-lime" href="#">Privacy</a>
+<a class="text-muted-grey hover:text-off-white hover:text-graffiti-orange transition-colors focus:outline-none focus:ring-2 focus:ring-neon-lime" href="#">Terms</a>
+<a class="text-muted-grey hover:text-off-white hover:text-graffiti-orange transition-colors focus:outline-none focus:ring-2 focus:ring-neon-lime" href="#">Safety</a>
+<a class="text-muted-grey hover:text-off-white hover:text-graffiti-orange transition-colors focus:outline-none focus:ring-2 focus:ring-neon-lime" href="#">Contact</a>
+</div>
+<div class="text-muted-grey font-label-mono text-[10px] uppercase text-center md:text-right tracking-widest">
+                © DOPE CAPE TOWN - NO UNDER 18S ALLOWED
+            </div>
+</div>
+</footer>
+</body></html>

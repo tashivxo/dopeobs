@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>DOPE | Contact</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&amp;family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&amp;family=Syne:wght@400..800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "neon-lime": "#39FF14",
+                      "surface-charcoal": "#111111",
+                      "inverse-on-surface": "#313030",
+                      "surface-tint": "#2ae500",
+                      "surface-variant": "#353534",
+                      "background": "#131313",
+                      "on-error-container": "#ffdad6",
+                      "tertiary-fixed": "#f0dbff",
+                      "on-secondary-container": "#572000",
+                      "surface-bright": "#3a3939",
+                      "crimson-red": "#CC1B1B",
+                      "inverse-primary": "#106e00",
+                      "on-primary-fixed": "#022100",
+                      "surface-dim": "#131313",
+                      "on-primary": "#053900",
+                      "on-tertiary-fixed": "#2c0051",
+                      "secondary-fixed": "#ffdbcc",
+                      "on-secondary-fixed-variant": "#7a3000",
+                      "surface-container-lowest": "#0e0e0e",
+                      "on-surface": "#e5e2e1",
+                      "on-background": "#e5e2e1",
+                      "on-error": "#690005",
+                      "error-container": "#93000a",
+                      "surface-container": "#201f1f",
+                      "on-tertiary-fixed-variant": "#6800b4",
+                      "on-primary-fixed-variant": "#095300",
+                      "surface": "#131313",
+                      "secondary": "#ffb693",
+                      "on-tertiary-container": "#8827df",
+                      "error": "#ffb4ab",
+                      "deep-forest": "#1A5E00",
+                      "off-white": "#F0F0F0",
+                      "muted-grey": "#888888",
+                      "surface-container-high": "#2a2a2a",
+                      "logo-purple": "#8B2BE2",
+                      "on-secondary-fixed": "#351000",
+                      "secondary-container": "#fe6b00",
+                      "surface-container-highest": "#353534",
+                      "primary-container": "#39ff14",
+                      "outline": "#85967c",
+                      "on-surface-variant": "#baccb0",
+                      "on-secondary": "#561f00",
+                      "on-primary-container": "#107100",
+                      "primary": "#efffe3",
+                      "primary-fixed-dim": "#2ae500",
+                      "inverse-surface": "#e5e2e1",
+                      "on-tertiary": "#490081",
+                      "secondary-fixed-dim": "#ffb693",
+                      "background-black": "#0A0A0A",
+                      "surface-container-low": "#1c1b1b",
+                      "outline-variant": "#3c4b35",
+                      "tertiary-fixed-dim": "#dcb8ff",
+                      "primary-fixed": "#79ff5b",
+                      "tertiary-container": "#ecd5ff",
+                      "graffiti-orange": "#FF6B00",
+                      "tertiary": "#fff8fd"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "section-gap": "120px",
+                      "section-gap-mobile": "64px",
+                      "gutter": "24px",
+                      "base": "8px",
+                      "margin-safe": "32px"
+              },
+              "fontFamily": {
+                      "section-heading": [
+                              "Anton"
+                      ],
+                      "body-base": [
+                              "DM Sans"
+                      ],
+                      "hero-display": [
+                              "Syne"
+                      ],
+                      "section-heading-mobile": [
+                              "Anton"
+                      ],
+                      "label-mono": [
+                              "Space Mono"
+                      ],
+                      "body-lg": [
+                              "DM Sans"
+                      ]
+              },
+              "fontSize": {
+                      "section-heading": [
+                              "64px",
+                              {
+                                      "lineHeight": "110%",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "body-base": [
+                              "16px",
+                              {
+                                      "lineHeight": "160%",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "hero-display": [
+                              "120px",
+                              {
+                                      "lineHeight": "100%",
+                                      "letterSpacing": "-0.04em",
+                                      "fontWeight": "800"
+                              }
+                      ],
+                      "section-heading-mobile": [
+                              "42px",
+                              {
+                                      "lineHeight": "110%",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "label-mono": [
+                              "14px",
+                              {
+                                      "lineHeight": "120%",
+                                      "letterSpacing": "0.1em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "body-lg": [
+                              "20px",
+                              {
+                                      "lineHeight": "160%",
+                                      "fontWeight": "400"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+      </script>
+<style>
+        .noise-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 9999;
+            opacity: 0.05;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        }
+        .glow-neon-lime:hover {
+            box-shadow: 0 0 15px #39FF14;
+        }
+      </style>
+</head>
+<body class="bg-background text-on-background antialiased min-h-screen flex flex-col relative selection:bg-neon-lime selection:text-surface-charcoal">
+<div class="noise-overlay"></div>
+<!-- TopAppBar Component -->
+<header class="fixed top-0 w-full z-50 bg-background/95 backdrop-blur-sm border-b-2 border-neon-lime shadow-[0_0_15px_#39FF14]">
+<div class="flex justify-between items-center px-margin-safe h-20 w-full">
+<a class="font-section-heading text-section-heading-mobile text-neon-lime italic hover:glow-neon-lime transition-all duration-300" href="/">DOPE</a>
+<!-- Desktop Nav -->
+<nav class="hidden md:flex gap-8 items-center">
+<a class="font-section-heading text-body-lg uppercase tracking-wider text-off-white hover:text-neon-lime transition-colors" href="/dispensary">Dispensary</a>
+<a class="font-section-heading text-body-lg uppercase tracking-wider text-off-white hover:text-neon-lime transition-colors" href="/tattoo">Tattoo</a>
+<a class="font-section-heading text-body-lg uppercase tracking-wider text-off-white hover:text-neon-lime transition-colors" href="/kitchen">Kitchen</a>
+<a class="font-section-heading text-body-lg uppercase tracking-wider text-off-white hover:text-neon-lime transition-colors" href="/flash">Flash</a>
+<a class="font-section-heading text-body-lg uppercase tracking-wider text-neon-lime font-bold border-b-2 border-neon-lime pb-1" href="/location">Location</a>
+<button class="bg-neon-lime text-surface-charcoal font-section-heading text-body-lg uppercase tracking-wider px-6 py-2 border-2 border-neon-lime hover:glow-neon-lime transition-all duration-300 hover:scale-95">Book Now</button>
+</nav>
+<!-- Mobile Menu Toggle (Decorative for structural completeness) -->
+<button class="md:hidden text-neon-lime">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1; font-size: 32px;">menu</span>
+</button>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-grow pt-[120px] pb-section-gap px-margin-safe max-w-7xl mx-auto w-full">
+<div class="mb-12">
+<h1 class="font-hero-display text-hero-display text-off-white uppercase leading-none tracking-tight break-words">Hit Us <span class="text-neon-lime italic">Up</span></h1>
+<div class="h-2 w-32 bg-graffiti-orange mt-4"></div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+<!-- Contact Info & Hours (Asymmetric Left Column) -->
+<div class="lg:col-span-5 flex flex-col gap-8 transform lg:translate-y-12">
+<!-- Hours Blackboard -->
+<div class="bg-surface-charcoal border-2 border-neon-lime p-8 relative">
+<!-- Sticker Decor -->
+<div class="absolute -top-4 -right-4 bg-graffiti-orange text-background-black font-section-heading px-3 py-1 rotate-3 border border-background-black shadow-[2px_2px_0px_#111111]">
+                        OPEN LATE
+                    </div>
+<h2 class="font-section-heading text-section-heading-mobile text-neon-lime mb-6">HOURS</h2>
+<ul class="font-label-mono text-label-mono space-y-4">
+<li class="flex justify-between border-b border-surface-variant pb-2">
+<span class="text-off-white">Monday</span>
+<span class="text-graffiti-orange font-bold uppercase tracking-widest">DEPENDS</span>
+</li>
+<li class="flex justify-between border-b border-surface-variant pb-2">
+<span class="text-off-white">Tue–Thu</span>
+<span class="text-muted-grey">10:00–21:00</span>
+</li>
+<li class="flex justify-between border-b border-surface-variant pb-2">
+<span class="text-off-white">Fri–Sat</span>
+<span class="text-neon-lime">10:00–23:00</span>
+</li>
+<li class="flex justify-between border-b border-surface-variant pb-2">
+<span class="text-off-white">Sunday</span>
+<span class="text-muted-grey">10:00–21:00</span>
+</li>
+</ul>
+</div>
+<!-- Direct Contact -->
+<div class="bg-surface-charcoal border-t-4 border-graffiti-orange p-8">
+<h2 class="font-section-heading text-section-heading-mobile text-off-white mb-6">DIRECT LINE</h2>
+<div class="space-y-6">
+<a class="flex items-center gap-4 group" href="tel:0721132880">
+<div class="w-12 h-12 bg-background border border-muted-grey flex items-center justify-center group-hover:border-neon-lime group-hover:text-neon-lime transition-colors">
+<span class="material-symbols-outlined">call</span>
+</div>
+<span class="font-body-base text-body-base text-off-white group-hover:text-neon-lime transition-colors">072 113 2880</span>
+</a>
+<a class="flex items-center gap-4 group" href="mailto:dope2025obs@gmail.com">
+<div class="w-12 h-12 bg-background border border-muted-grey flex items-center justify-center group-hover:border-neon-lime group-hover:text-neon-lime transition-colors">
+<span class="material-symbols-outlined">mail</span>
+</div>
+<span class="font-body-base text-body-base text-off-white group-hover:text-neon-lime transition-colors break-all">dope2025obs@gmail.com</span>
+</a>
+</div>
+<div class="mt-8 flex gap-4">
+<a class="w-12 h-12 bg-background border border-surface-variant flex items-center justify-center hover:border-neon-lime hover:text-neon-lime transition-colors hover:glow-neon-lime" href="#">
+<span class="font-section-heading text-body-lg">IG</span>
+</a>
+<a class="w-12 h-12 bg-background border border-surface-variant flex items-center justify-center hover:border-neon-lime hover:text-neon-lime transition-colors hover:glow-neon-lime" href="#">
+<span class="font-section-heading text-body-lg">FB</span>
+</a>
+</div>
+</div>
+</div>
+<!-- Form & Map (Right Column) -->
+<div class="lg:col-span-7 flex flex-col gap-8">
+<!-- Contact Form -->
+<div class="bg-background-black p-8 border border-surface-variant relative overflow-hidden">
+<h2 class="font-section-heading text-section-heading-mobile text-neon-lime mb-8">SEND A MESSAGE</h2>
+<form class="space-y-8 relative z-10">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+<div class="relative">
+<input class="peer w-full bg-transparent border-0 border-b-2 border-muted-grey text-off-white font-body-base text-body-base py-2 focus:ring-0 focus:border-neon-lime focus:shadow-[0_2px_10px_rgba(57,255,20,0.3)] transition-all placeholder-transparent" id="name" placeholder="Name" type="text"/>
+<label class="absolute left-0 -top-5 text-muted-grey font-label-mono text-label-mono text-xs transition-all peer-placeholder-shown:text-body-base peer-placeholder-shown:top-2 peer-focus:-top-5 peer-focus:text-xs peer-focus:text-neon-lime uppercase tracking-widest" for="name">Name</label>
+</div>
+<div class="relative">
+<input class="peer w-full bg-transparent border-0 border-b-2 border-muted-grey text-off-white font-body-base text-body-base py-2 focus:ring-0 focus:border-neon-lime focus:shadow-[0_2px_10px_rgba(57,255,20,0.3)] transition-all placeholder-transparent" id="email" placeholder="Email" type="email"/>
+<label class="absolute left-0 -top-5 text-muted-grey font-label-mono text-label-mono text-xs transition-all peer-placeholder-shown:text-body-base peer-placeholder-shown:top-2 peer-focus:-top-5 peer-focus:text-xs peer-focus:text-neon-lime uppercase tracking-widest" for="email">Email</label>
+</div>
+</div>
+<div class="relative">
+<textarea class="peer w-full bg-transparent border-0 border-b-2 border-muted-grey text-off-white font-body-base text-body-base py-2 focus:ring-0 focus:border-neon-lime focus:shadow-[0_2px_10px_rgba(57,255,20,0.3)] transition-all placeholder-transparent resize-none" id="message" placeholder="Message" rows="4"></textarea>
+<label class="absolute left-0 -top-5 text-muted-grey font-label-mono text-label-mono text-xs transition-all peer-placeholder-shown:text-body-base peer-placeholder-shown:top-2 peer-focus:-top-5 peer-focus:text-xs peer-focus:text-neon-lime uppercase tracking-widest" for="message">Message</label>
+</div>
+<button class="w-full bg-neon-lime text-surface-charcoal font-section-heading text-body-lg uppercase tracking-wider py-4 border-2 border-neon-lime hover:glow-neon-lime transition-all duration-300 hover:scale-[0.98]" type="submit">
+                            Transmit
+                        </button>
+</form>
+</div>
+<!-- Map Box -->
+<div class="w-full h-[400px] border-2 border-surface-variant relative grayscale hover:grayscale-0 transition-all duration-700">
+<!-- Simulated Map using placeholder for environment -->
+<img alt="Map to 56 Lower Main Rd, Observatory" class="w-full h-full object-cover" data-alt="A gritty, high-contrast overhead map view of an urban cityscape at night, styled with brutalist aesthetics. The streets are depicted in deep charcoal blacks and dark greys, while key thoroughfares glow faintly. A harsh, bright neon lime green pin or marker aggressively points to a specific central location, standing out sharply against the dark, textured, grainy background. The overall mood is underground, raw, and strictly strictly street-culture." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAw5amt0abTowbNoQw5T3qRFlmSEGDJWuDYrfJWCGy-ZWPHiMcdvEjKL8vsJhFbIqYHkYaoQCuSymb_84gT_V3Q7pBx8_MtInyocnPSS6gq9dFmC6Jhckpp4ebbGx-1Vhz9Sb8pAj4odj0lm306m8PBLxmHSbFWFMQ_uSsZI7YhHZy0JPPIsAXCPv6vMCIly1WYd6l0sg5KU7TViE2lE25-EfoBZb_ICEqBGxm26Ru0XOalLM7t7lmAjVems-RVk32JbbeOwUefbMEN"/>
+<!-- Overlay Address Badge -->
+<div class="absolute bottom-4 left-4 bg-background-black border border-neon-lime p-4 shadow-[0_0_10px_#39FF14]">
+<p class="font-label-mono text-label-mono text-neon-lime">56 Lower Main Rd</p>
+<p class="font-body-base text-body-base text-off-white">Observatory, Cape Town</p>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer Component -->
+<footer class="bg-surface-charcoal w-full bottom-0 border-t-4 border-surface-variant">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter px-margin-safe py-section-gap-mobile w-full items-center">
+<div class="font-section-heading text-body-lg text-neon-lime">
+                DOPE
+            </div>
+<div class="flex flex-wrap gap-4 md:justify-center">
+<a class="font-label-mono text-label-mono uppercase text-muted-grey hover:text-off-white hover:text-graffiti-orange transition-colors focus:outline-none focus:ring-2 focus:ring-neon-lime" href="/privacy">Privacy</a>
+<a class="font-label-mono text-label-mono uppercase text-muted-grey hover:text-off-white hover:text-graffiti-orange transition-colors focus:outline-none focus:ring-2 focus:ring-neon-lime" href="/terms">Terms</a>
+<a class="font-label-mono text-label-mono uppercase text-muted-grey hover:text-off-white hover:text-graffiti-orange transition-colors focus:outline-none focus:ring-2 focus:ring-neon-lime" href="/safety">Safety</a>
+<a class="font-label-mono text-label-mono uppercase text-neon-lime underline hover:text-graffiti-orange transition-colors focus:outline-none focus:ring-2 focus:ring-neon-lime" href="/contact">Contact</a>
+</div>
+<div class="font-label-mono text-label-mono uppercase text-muted-grey md:text-right text-xs">
+                © DOPE CAPE TOWN - NO UNDER 18S ALLOWED
+            </div>
+</div>
+</footer>
+</body></html>

@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>DOPE - The dopest little shop in Observatory</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=DM+Sans:opsz,wght@9..40,400;9..40,700&amp;family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&amp;family=Syne:wght@400..800&amp;family=Permanent+Marker&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-family: 'Material Symbols Outlined';
+            font-weight: normal;
+            font-style: normal;
+            font-size: 24px;
+            line-height: 1;
+            letter-spacing: normal;
+            text-transform: none;
+            display: inline-block;
+            white-space: nowrap;
+            word-wrap: normal;
+            direction: ltr;
+            -webkit-font-feature-settings: 'liga';
+            -webkit-font-smoothing: antialiased;
+        }
+        
+        .glow-neon-lime {
+            box-shadow: 0 0 15px #39FF14;
+        }
+        
+        .text-glow-neon-lime {
+            text-shadow: 0 0 15px #39FF14;
+        }
+
+        .noise-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 9999;
+            opacity: 0.05;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        }
+
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        .animate-marquee {
+            animation: marquee 10s linear infinite;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "neon-lime": "#39FF14",
+                        "surface-charcoal": "#111111",
+                        "inverse-on-surface": "#313030",
+                        "surface-tint": "#2ae500",
+                        "surface-variant": "#353534",
+                        "background": "#131313",
+                        "on-error-container": "#ffdad6",
+                        "tertiary-fixed": "#f0dbff",
+                        "on-secondary-container": "#572000",
+                        "surface-bright": "#3a3939",
+                        "crimson-red": "#CC1B1B",
+                        "inverse-primary": "#106e00",
+                        "on-primary-fixed": "#022100",
+                        "surface-dim": "#131313",
+                        "on-primary": "#053900",
+                        "on-tertiary-fixed": "#2c0051",
+                        "secondary-fixed": "#ffdbcc",
+                        "on-secondary-fixed-variant": "#7a3000",
+                        "surface-container-lowest": "#0e0e0e",
+                        "on-surface": "#e5e2e1",
+                        "on-background": "#e5e2e1",
+                        "on-error": "#690005",
+                        "error-container": "#93000a",
+                        "surface-container": "#201f1f",
+                        "on-tertiary-fixed-variant": "#6800b4",
+                        "on-primary-fixed-variant": "#095300",
+                        "surface": "#131313",
+                        "secondary": "#ffb693",
+                        "on-tertiary-container": "#8827df",
+                        "error": "#ffb4ab",
+                        "deep-forest": "#1A5E00",
+                        "off-white": "#F0F0F0",
+                        "muted-grey": "#888888",
+                        "surface-container-high": "#2a2a2a",
+                        "logo-purple": "#8B2BE2",
+                        "on-secondary-fixed": "#351000",
+                        "secondary-container": "#fe6b00",
+                        "surface-container-highest": "#353534",
+                        "primary-container": "#39ff14",
+                        "outline": "#85967c",
+                        "on-surface-variant": "#baccb0",
+                        "on-secondary": "#561f00",
+                        "on-primary-container": "#107100",
+                        "primary": "#efffe3",
+                        "primary-fixed-dim": "#2ae500",
+                        "inverse-surface": "#e5e2e1",
+                        "on-tertiary": "#490081",
+                        "secondary-fixed-dim": "#ffb693",
+                        "background-black": "#0A0A0A",
+                        "surface-container-low": "#1c1b1b",
+                        "outline-variant": "#3c4b35",
+                        "tertiary-fixed-dim": "#dcb8ff",
+                        "primary-fixed": "#79ff5b",
+                        "tertiary-container": "#ecd5ff",
+                        "graffiti-orange": "#FF6B00",
+                        "tertiary": "#fff8fd"
+                    },
+                    borderRadius: {
+                        DEFAULT: "0.25rem",
+                        lg: "0.5rem",
+                        xl: "0.75rem",
+                        full: "9999px"
+                    },
+                    spacing: {
+                        "section-gap": "120px",
+                        "section-gap-mobile": "64px",
+                        "gutter": "24px",
+                        "base": "8px",
+                        "margin-safe": "32px"
+                    },
+                    fontFamily: {
+                        "section-heading": ["Anton"],
+                        "body-base": ["DM Sans"],
+                        "hero-display": ["Syne"],
+                        "section-heading-mobile": ["Anton"],
+                        "label-mono": ["Space Mono"],
+                        "body-lg": ["DM Sans"],
+                        "brand-marker": ["Permanent Marker"]
+                    },
+                    fontSize: {
+                        "section-heading": ["64px", { lineHeight: "110%", fontWeight: "400" }],
+                        "body-base": ["16px", { lineHeight: "160%", fontWeight: "400" }],
+                        "hero-display": ["120px", { lineHeight: "100%", letterSpacing: "-0.04em", fontWeight: "800" }],
+                        "section-heading-mobile": ["42px", { lineHeight: "110%", fontWeight: "400" }],
+                        "label-mono": ["14px", { lineHeight: "120%", letterSpacing: "0.1em", fontWeight: "700" }],
+                        "body-lg": ["20px", { lineHeight: "160%", fontWeight: "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background text-on-background font-body-base antialiased overflow-x-hidden">
+<div class="noise-overlay"></div>
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 border-b-2 border-neon-lime shadow-[0_0_15px_#39FF14] flex justify-between items-center px-margin-safe h-20 bg-background/95 backdrop-blur-sm">
+<a class="font-section-heading text-section-heading-mobile text-neon-lime italic hover:glow-neon-lime transition-all duration-300" href="#">DOPE</a>
+<nav class="hidden md:flex gap-gutter font-section-heading text-body-lg uppercase tracking-wider">
+<a class="text-off-white hover:text-neon-lime transition-colors" href="#">Dispensary</a>
+<a class="text-off-white hover:text-neon-lime transition-colors" href="#">Tattoo</a>
+<a class="text-off-white hover:text-neon-lime transition-colors" href="#">Kitchen</a>
+<a class="text-off-white hover:text-neon-lime transition-colors" href="#">Flash</a>
+<a class="text-off-white hover:text-neon-lime transition-colors" href="#">Location</a>
+</nav>
+<button class="bg-neon-lime text-background px-6 py-2 font-label-mono text-label-mono uppercase border-2 border-neon-lime hover:glow-neon-lime transition-all duration-300 transform active:scale-95">Book Now</button>
+</header>
+<!-- Hero Section -->
+<section class="relative min-h-screen flex items-center pt-20">
+<div class="absolute inset-0 z-0">
+<img alt="" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuARMW-LsNgNBogKmizRgawiYH2_pT4VlegMUMI2J6-UI0sTyjxU2aezJyKnyZ50wimLMlcCwhmyz6_nhI2cAye1t4ptBxKEZ77DQIfhXL0II3kN8mGRcsX1rHy8qetrQV1CyQ8B5ndWfpEdxrr4Hmh1yxy1PyprkP66L_2q2xeGhQNa-UgA83RuJDMuxo6FS65O8vq2W59MmpIp74USOhZQoqSmv-D3ZVEWAl-XmB-7f88-3yeLr6ktOtJrPx6xdHq4at_94flmUoUM"/>
+<div class="absolute inset-0 bg-background/80"></div>
+</div>
+<div class="relative z-10 w-full max-w-7xl mx-auto px-margin-safe md:px-section-gap grid grid-cols-1 md:grid-cols-12 gap-gutter mt-20">
+<div class="md:col-span-10 flex flex-col items-start gap-8">
+<h1 class="font-brand-marker text-[100px] md:text-[180px] leading-none text-neon-lime text-glow-neon-lime transform -rotate-2 break-all">DOPE</h1>
+<p class="font-section-heading text-section-heading-mobile md:text-section-heading text-off-white max-w-2xl bg-surface-charcoal/50 p-4 border-l-4 border-graffiti-orange">The dopest little shop in Observatory</p>
+<div class="flex flex-col sm:flex-row gap-6 mt-8">
+<button class="bg-neon-lime text-background px-8 py-4 font-label-mono text-body-lg uppercase border-2 border-neon-lime hover:glow-neon-lime transition-all duration-300 transform active:scale-95 shadow-[8px_8px_0px_#FF6B00]">SHOP NOW</button>
+<button class="bg-transparent text-neon-lime px-8 py-4 font-label-mono text-body-lg uppercase border-2 border-neon-lime hover:bg-neon-lime hover:text-background hover:glow-neon-lime transition-all duration-300 transform active:scale-95 shadow-[8px_8px_0px_#111111]">BOOK A TAT</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Infinite Marquee -->
+<div class="w-full bg-background-black py-4 border-y-2 border-neon-lime overflow-hidden relative flex">
+<div class="whitespace-nowrap flex animate-marquee font-section-heading text-section-heading text-neon-lime uppercase tracking-widest text-glow-neon-lime">
+<span class="px-8">FLASH FRIDAYS — R420 •</span>
+<span class="px-8">FLASH FRIDAYS — R420 •</span>
+<span class="px-8">FLASH FRIDAYS — R420 •</span>
+<span class="px-8">FLASH FRIDAYS — R420 •</span>
+<span class="px-8">FLASH FRIDAYS — R420 •</span>
+<span class="px-8">FLASH FRIDAYS — R420 •</span>
+</div>
+</div>
+<!-- Services Bento Grid -->
+<section class="py-section-gap-mobile md:py-section-gap px-margin-safe max-w-7xl mx-auto">
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter auto-rows-[300px]">
+<!-- Dispensary -->
+<div class="md:col-span-7 row-span-2 relative group overflow-hidden border-t-2 border-neon-lime bg-surface-charcoal p-8 flex flex-col justify-end transform hover:-translate-y-2 transition-transform duration-300">
+<div class="absolute inset-0 z-0">
+<img class="w-full h-full object-cover opacity-40 group-hover:opacity-60 transition-opacity duration-500" data-alt="Close up macro shot of high-quality, dense cannabis flower buds illuminated by bright, harsh neon green and sterile white lighting against a deep black background. The texture of the trichomes is hyper-detailed, giving a frosty appearance. The overall mood is intense, modern, and clinical, reflecting an underground street-culture dispensary vibe." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBUi9v-em-Y3HMX-_-66JFMrhkB2610qTGkhfJXpNDnQvmrMmY5Bt-0Kjgiv8h3CW6speJVCct1KTB7MKON1sqDRGQzFzrPIFDb09B7b1AzbKPN-vDXh3CjC7qZnjUfKS5ZTvYDo9-bsWoRqJf9v9MZzJqKW-sPqGhDN0h1NJHSnl-2whiwLNk8yJeI-4av6DpLmzbnDf1POQ7nX8WA4lKfYJ9PrSk8qXzOVZrG6R34UFAl1w-1rs0-58n8gxbmeox647Srl3ahQUGU"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background-black via-surface-charcoal/80 to-transparent"></div>
+</div>
+<div class="relative z-10">
+<span class="material-symbols-outlined text-neon-lime text-[48px] mb-4" data-weight="fill">local_florist</span>
+<h3 class="font-section-heading text-section-heading-mobile text-off-white uppercase mb-2">Cannabis Dispensary</h3>
+<p class="font-label-mono text-muted-grey uppercase">Premium indoor, extracts &amp; edibles</p>
+</div>
+</div>
+<!-- Tattoo -->
+<div class="md:col-span-5 row-span-1 relative group overflow-hidden border-t-2 border-graffiti-orange bg-surface-charcoal p-8 flex flex-col justify-end transform hover:-translate-y-2 transition-transform duration-300">
+<div class="absolute inset-0 z-0">
+<img class="w-full h-full object-cover opacity-40 group-hover:opacity-60 transition-opacity duration-500" data-alt="A tattoo artist's gloved hands working with a buzzing tattoo machine on a client's skin. The scene is lit with moody, dramatic lighting featuring stark contrasts and subtle orange accents against a dark background. The aesthetic is raw, unpolished, and reminiscent of underground street-art studios." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDWnrC40vMqsBabJwCm_ySEQ35hr_uD-xhagccCghZVbj6poYa4VAufbe_3Uekkmur9ZZjCDGigqu88s34LDxjxjL-CaX0qUoFuW1mFsnLogiUmJMjRJKozNQWRDxQZqcgvNIIad4OBYygKrB0qfUza09PyipUzcz0dpKfcnGDFTxzrkqWVA7Z0Km5LEmV8vtdd4OifA1HCJD0rPtT-3FZPg00LM-Vq408oqeYVO8PCmqHHhbzYyj10BfPnwS5kpCBO7k_3UQAuK-df"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background-black to-transparent"></div>
+</div>
+<div class="relative z-10">
+<h3 class="font-section-heading text-body-lg text-off-white uppercase mb-1">Tattoo Studio</h3>
+<p class="font-label-mono text-graffiti-orange uppercase text-sm">Custom &amp; Flash</p>
+</div>
+</div>
+<!-- Kitchen -->
+<div class="md:col-span-5 row-span-1 relative group overflow-hidden border-t-2 border-logo-purple bg-surface-charcoal p-8 flex flex-col justify-end transform hover:-translate-y-2 transition-transform duration-300">
+<div class="absolute inset-0 z-0">
+<img class="w-full h-full object-cover opacity-40 group-hover:opacity-60 transition-opacity duration-500" data-alt="A close-up of greasy, decadent street food, like a massive loaded burger or messy loaded fries, sitting on a dark, textured metal tray. The lighting is low-key with harsh, deep shadows and vivid purple neon rim lighting catching the edges of the food. The vibe is gritty, late-night munchies in an urban setting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD0d-bBFqIUTtkgu78p6-NL5wL4v6dT5xyQhHF0kRgsl_Ye1NTIqOUuh6sIxpLIZoK7IIiF42zcCD3hMZOTEz5-MYROIG7xZEHzYSPulAflNzXOsIl6MR9A3WVLCUu6PfpZFhyOaW-BofWqk5FEYp1z6S2bHohqlfgLtMy1QOqGJmTopQc81UPFm1oF6gWQYbK7iyRHOPNd1brHWqVDH5wp968XMau0a_-oudXim_3iyPJynuDAjYmnAWgI6orRwABsmbDzXURrXp2O"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background-black to-transparent"></div>
+</div>
+<div class="relative z-10">
+<h3 class="font-section-heading text-body-lg text-off-white uppercase mb-1">Garage Grub</h3>
+<p class="font-label-mono text-logo-purple uppercase text-sm">Munchies &amp; Meals</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Gallery Masonry -->
+<section class="py-section-gap-mobile md:py-section-gap px-margin-safe bg-background-black relative">
+<!-- Sticker accent -->
+<div class="absolute top-10 right-10 z-20 transform rotate-12 bg-neon-lime text-background font-brand-marker px-4 py-2 text-xl shadow-[4px_4px_0px_#111111]">
+            VIBES!
+        </div>
+<h2 class="font-section-heading text-section-heading text-off-white uppercase mb-12 border-b-2 border-surface-variant pb-4 inline-block">The Scene</h2>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter"><div class="flex flex-col gap-gutter">
+<div class="group relative overflow-hidden border-2 border-surface-variant transition-all duration-500 hover:border-neon-lime hover:glow-neon-lime">
+<img alt="Shop Exterior" class="w-full h-auto object-cover transform group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBHoDs2zlk32PWdxZXhB1KT_HCvZC50bRi4OEGp7tFc9Zd6g4zf63ua_mFmvBvihwH0xoJm0gMxobXkyds3FWo53AtXZzr-RxF34N9-FgdAgvtLbzcXkmDOvwNJfcXGsSF9r8zQ___nxhST5csHLzfkxxzWhNO5PGhE421vWodW3OVYD4ORtmihDe8gaGVOjcIqZzYwo2tkObN4yFZ16SKlaR32Zb65sJQletKWB2K2jUQREzQ-UCKpsq80M70_5djTt9X3iiSawK4V"/>
+</div>
+<div class="group relative overflow-hidden border-2 border-surface-variant transition-all duration-500 hover:border-neon-lime hover:glow-neon-lime">
+<img alt="Trading Times Sign" class="w-full h-auto object-cover transform group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDcCP4NKk46Qkq2w2CpR1JV20lz2mgv8SRgG8lUYlj2S1HC4VZuZ0_0H-TgymvRIarclPGaYlgv-d-vRSy02R-phKAlesdV6S6J08LpXkgSZKE0xYI7pyCKi_IRZLrndoyHFadqFpAetg61-nX2N4ed92iqJX5jK2H7p6mJj9WgXUEFieVIu7NNTAVRTEn4DMBIfjkevx-0V1HHpCW1uqETIDadDVpuVd0PUOvT2w_n-rw-xdAdLhNlNLBsmVos4sWDyGF2sDkXoYZh"/>
+</div>
+</div>
+<div class="flex flex-col gap-gutter mt-0 md:mt-12">
+<div class="group relative overflow-hidden border-2 border-surface-variant transition-all duration-500 hover:border-neon-lime hover:glow-neon-lime">
+<img alt="Coffee and Cigarette" class="w-full h-auto object-cover transform group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCs-M9xCcLr0wXkbSHgfU6k70LQEKZVZKibZnDwm_qfdcaC0lcaO1ePoBZZCRnx75oAoPVoTDeNV6pjpV8QBhQIXupGAeZc5KHoH6piRi7ABmb85vO5m_OJDBbUNojIaJASgwzA-3pH2l9o-UDr5Eq0cyfW4PnFwPGxJlOMw23GyjRHPl3ij8Ni_3NicstgP5x0nSwQPAsAxhJPy-OeItKR9ijPWBpf7cbAqATzTxifmeAn0B10pO21JJV3lJ5Zg-7BqNec8EUusslm"/>
+</div>
+<div class="bg-surface-charcoal border-2 border-graffiti-orange p-8 flex items-center justify-center h-48 text-center transform hover:scale-105 transition-transform duration-300">
+<p class="font-brand-marker text-graffiti-orange text-3xl transform -rotate-3">No Bad Trips</p>
+</div>
+<div class="group relative overflow-hidden border-2 border-surface-variant transition-all duration-500 hover:border-neon-lime hover:glow-neon-lime">
+<img alt="Seating Area" class="w-full h-auto object-cover transform group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAjLp3aJuCD1OraWgsirWCls-KulIzqAWrf7AMq8B4kdxL6KbCbqtJs752Q5lg_7YmoT5My5O-XJs208hUBx8crRsEMiAeb3GRv-SSh97GrBMF2DAqyQeJjJbxiIDRqxB-7DDZawjWKQ03dTwl5GV3YcgM3OgxJNXOuK3K80pqnvfT6qQsfVUxiQVzLo2xfrav-tnGIfJ0Vnk9MndOXa74xs_qnto7ez_i6sEnN8KWiUXmUsnT67A9s2coXA-FUw0GNowaIdbHYMTUA"/>
+</div>
+</div>
+<div class="flex flex-col gap-gutter mt-0 md:mt-24">
+<div class="group relative overflow-hidden border-2 border-surface-variant transition-all duration-500 hover:border-neon-lime hover:glow-neon-lime">
+<img alt="Night Exterior" class="w-full h-auto object-cover transform group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCH7bR2-Ryb6OTVqAXnSqXpJSNc73RK8yestA0gVB-zdzDWCe6eoP2H4x-RJGZ6yzhBPv_oc9IlcFqGHYRfy9PWPjbS9CumB-slsKD_7FfFug6HTlFB1NVcTOZsxFFB_TbWHcGXPiNQEqvVbsMf0IazkHIqUQuqsbgi_wCkaweh9d5ol6A2zI4E0vws2Ht7zgBnTy6Uux4UY11xt_A56OUOF6bUnaC9-BJw2HdYaDBVBD7GJ0IsKaw06HiI2k1oAn66X4jjX1S9UBUg"/>
+</div>
+</div></div>
+</section>
+<!-- Info Section (Hours & Map) -->
+<section class="py-section-gap-mobile md:py-section-gap px-margin-safe max-w-7xl mx-auto border-t-2 border-surface-variant">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-section-gap-mobile">
+<!-- Hours -->
+<div class="bg-white/5 backdrop-blur-md border-2 border-white/20 p-8 md:p-12 relative shadow-2xl">
+<div class="absolute -top-4 left-1/2 -translate-x-1/2 w-32 h-8 bg-white/20 backdrop-blur-sm transform rotate-2"></div>
+<h2 class="font-section-heading text-section-heading-mobile text-white uppercase mb-8 text-center tracking-tighter">TRADING TIMES</h2>
+<div class="font-section-heading text-xl md:text-2xl flex flex-col gap-2">
+<div class="flex justify-between items-center py-2 border-b border-white/10">
+<span class="text-white">MONDAY</span>
+<span class="text-white italic opacity-80">DEPENDS</span>
+</div>
+<div class="flex justify-between items-center py-2 border-b border-white/10">
+<span class="text-white">TUESDAY</span>
+<span class="text-white font-label-mono">10:00 - 20:00</span>
+</div>
+<div class="flex justify-between items-center py-2 border-b border-white/10">
+<span class="text-white">WEDNESDAY</span>
+<span class="text-white font-label-mono">10:00 - 20:00</span>
+</div>
+<div class="flex justify-between items-center py-2 border-b border-white/10">
+<span class="text-white">THURSDAY</span>
+<span class="text-white font-label-mono">10:00 - 22:00</span>
+</div>
+<div class="flex justify-between items-center py-2 border-b border-white/10 bg-neon-lime/10 px-2">
+<span class="text-neon-lime">FRIDAY (FLASH)</span>
+<span class="text-neon-lime font-label-mono">10:00 - LATE</span>
+</div>
+<div class="flex justify-between items-center py-2 border-b border-white/10">
+<span class="text-white">SATURDAY</span>
+<span class="text-white font-label-mono">10:00 - 22:00</span>
+</div>
+<div class="flex justify-between items-center py-2">
+<span class="text-white">SUNDAY</span>
+<span class="text-white font-label-mono">10:00 - 18:00</span>
+</div>
+</div>
+</div>
+<!-- Contact / Map placeholder -->
+<div class="flex flex-col gap-8">
+<div>
+<h2 class="font-section-heading text-section-heading-mobile text-off-white uppercase mb-4">Find Us</h2>
+<p class="font-label-mono text-muted-grey mb-2">123 Lower Main Rd, Observatory</p>
+<p class="font-label-mono text-muted-grey">Cape Town, 7925</p>
+</div>
+<div class="w-full h-64 border-2 border-surface-variant bg-surface-charcoal flex items-center justify-center grayscale opacity-80 hover:grayscale-0 hover:opacity-100 transition-all duration-500 overflow-hidden relative">
+<img class="w-full h-full object-cover" data-alt="A dark, high-contrast satellite map view or stylized street map of the Observatory neighborhood in Cape Town. The map is primarily black and dark grey, with crucial streets highlighted in vibrant neon lime green. The aesthetic is tactical, digital, and fits a dark-mode underground interface." data-location="Observatory, Cape Town" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAhq76_B3B36-EdbYFez4UlbavCJp5ksi-AGz67NXn3BjJ84Je6hEC8U8uOay6pLGP7HezH-fr53qPZuOBOl71X1CjGt3p74adGP0-0yzJ86QMbj25b1IB4JyppqD_pm4rUf3QfyV7LF2yWR98APPn-RC9D3EeauTGx9PvP1xX08iKTD4HA14tRkd8LG4UJZ7vaqG6Z9D8aMQr4K3PDC5PjxeG1AgXI_gZex3s56rt7cNWHt6TQIhsD_BbzktTwkLQUB3_kQMvqIwh2"/>
+<div class="absolute inset-0 border-4 border-background pointer-events-none"></div>
+<span class="material-symbols-outlined text-graffiti-orange text-5xl absolute drop-shadow-[0_0_10px_#FF6B00]" data-weight="fill">location_on</span>
+</div>
+<div class="flex gap-4">
+<input class="bg-surface-charcoal border-0 border-b-2 border-muted-grey focus:border-neon-lime focus:ring-0 text-off-white font-label-mono w-full transition-colors duration-300" placeholder="JOIN THE MAILING LIST" type="email"/>
+<button class="bg-surface-variant text-off-white px-6 font-label-mono uppercase hover:bg-neon-lime hover:text-background transition-colors duration-300">Submit</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Footer -->
+<footer class="grid grid-cols-1 md:grid-cols-3 gap-gutter px-margin-safe py-section-gap-mobile w-full bg-surface-charcoal dark:bg-background-black font-label-mono text-label-mono uppercase full-width bottom-0 border-t-4 border-surface-variant flat no shadows">
+<div class="font-section-heading text-body-lg text-neon-lime">
+            DOPE
+        </div>
+<div class="text-neon-lime dark:text-neon-lime">
+            © DOPE CAPE TOWN - NO UNDER 18S ALLOWED
+        </div>
+<div class="flex gap-4 justify-end">
+<a class="text-muted-grey hover:text-off-white hover:text-graffiti-orange transition-colors focus:outline-none focus:ring-2 focus:ring-neon-lime" href="#">Privacy</a>
+<a class="text-muted-grey hover:text-off-white hover:text-graffiti-orange transition-colors focus:outline-none focus:ring-2 focus:ring-neon-lime" href="#">Terms</a>
+<a class="text-muted-grey hover:text-off-white hover:text-graffiti-orange transition-colors focus:outline-none focus:ring-2 focus:ring-neon-lime" href="#">Safety</a>
+<a class="text-muted-grey hover:text-off-white hover:text-graffiti-orange transition-colors focus:outline-none focus:ring-2 focus:ring-neon-lime" href="#">Contact</a>
+</div>
+</footer>
+</body></html>
