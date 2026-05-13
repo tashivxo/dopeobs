@@ -1,0 +1,362 @@
+﻿<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>DOPE - Garage Grub</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=DM+Sans:opsz,wght@9..40,400;9..40,700&amp;family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&amp;family=Syne:wght@400;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "neon-lime": "#39FF14",
+                        "surface-charcoal": "#111111",
+                        "inverse-on-surface": "#313030",
+                        "surface-tint": "#2ae500",
+                        "surface-variant": "#353534",
+                        "background": "#131313",
+                        "on-error-container": "#ffdad6",
+                        "tertiary-fixed": "#f0dbff",
+                        "on-secondary-container": "#572000",
+                        "surface-bright": "#3a3939",
+                        "crimson-red": "#CC1B1B",
+                        "inverse-primary": "#106e00",
+                        "on-primary-fixed": "#022100",
+                        "surface-dim": "#131313",
+                        "on-primary": "#053900",
+                        "on-tertiary-fixed": "#2c0051",
+                        "secondary-fixed": "#ffdbcc",
+                        "on-secondary-fixed-variant": "#7a3000",
+                        "surface-container-lowest": "#0e0e0e",
+                        "on-surface": "#e5e2e1",
+                        "on-background": "#e5e2e1",
+                        "on-error": "#690005",
+                        "error-container": "#93000a",
+                        "surface-container": "#201f1f",
+                        "on-tertiary-fixed-variant": "#6800b4",
+                        "on-primary-fixed-variant": "#095300",
+                        "surface": "#131313",
+                        "secondary": "#ffb693",
+                        "on-tertiary-container": "#8827df",
+                        "error": "#ffb4ab",
+                        "deep-forest": "#1A5E00",
+                        "off-white": "#F0F0F0",
+                        "muted-grey": "#888888",
+                        "surface-container-high": "#2a2a2a",
+                        "logo-purple": "#8B2BE2",
+                        "on-secondary-fixed": "#351000",
+                        "secondary-container": "#fe6b00",
+                        "surface-container-highest": "#353534",
+                        "primary-container": "#39ff14",
+                        "outline": "#85967c",
+                        "on-surface-variant": "#baccb0",
+                        "on-secondary": "#561f00",
+                        "on-primary-container": "#107100",
+                        "primary": "#efffe3",
+                        "primary-fixed-dim": "#2ae500",
+                        "inverse-surface": "#e5e2e1",
+                        "on-tertiary": "#490081",
+                        "secondary-fixed-dim": "#ffb693",
+                        "background-black": "#0A0A0A",
+                        "surface-container-low": "#1c1b1b",
+                        "outline-variant": "#3c4b35",
+                        "tertiary-fixed-dim": "#dcb8ff",
+                        "primary-fixed": "#79ff5b",
+                        "tertiary-container": "#ecd5ff",
+                        "graffiti-orange": "#FF6B00",
+                        "tertiary": "#fff8fd"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "section-gap": "120px",
+                        "section-gap-mobile": "64px",
+                        "gutter": "24px",
+                        "base": "8px",
+                        "margin-safe": "32px"
+                    },
+                    "fontFamily": {
+                        "section-heading": ["Anton"],
+                        "body-base": ["DM Sans"],
+                        "hero-display": ["Syne"],
+                        "section-heading-mobile": ["Anton"],
+                        "label-mono": ["Space Mono"],
+                        "body-lg": ["DM Sans"]
+                    },
+                    "fontSize": {
+                        "section-heading": ["64px", { "lineHeight": "110%", "fontWeight": "400" }],
+                        "body-base": ["16px", { "lineHeight": "160%", "fontWeight": "400" }],
+                        "hero-display": ["120px", { "lineHeight": "100%", "letterSpacing": "-0.04em", "fontWeight": "800" }],
+                        "section-heading-mobile": ["42px", { "lineHeight": "110%", "fontWeight": "400" }],
+                        "label-mono": ["14px", { "lineHeight": "120%", "letterSpacing": "0.1em", "fontWeight": "700" }],
+                        "body-lg": ["20px", { "lineHeight": "160%", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body {
+            background-color: theme('colors.background');
+            color: theme('colors.on-background');
+            position: relative;
+        }
+        
+        /* Subtle noise texture for brutalist feel */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            pointer-events: none;
+            z-index: 9999;
+            opacity: 0.03;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        }
+
+        .glow-neon-lime {
+            box-shadow: 0 0 15px theme('colors.neon-lime');
+        }
+        
+        .hover\:glow-neon-lime:hover {
+            box-shadow: 0 0 15px theme('colors.neon-lime');
+        }
+
+        .glow-logo-purple {
+            box-shadow: 0 0 15px theme('colors.logo-purple');
+        }
+        
+        .hover\:glow-logo-purple:hover {
+            box-shadow: 0 0 15px theme('colors.logo-purple');
+        }
+
+        /* Marquee Animation */
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        .animate-marquee {
+            animation: marquee 15s linear infinite;
+        }
+
+        /* Sticker rotation classes */
+        .rotate-n5 { transform: rotate(-5deg); }
+        .rotate-p3 { transform: rotate(3deg); }
+        .rotate-p8 { transform: rotate(8deg); }
+        
+        /* Specific Grub styling based on prompt */
+        .border-purple-accent {
+            border-color: theme('colors.logo-purple');
+        }
+        .text-purple-accent {
+            color: theme('colors.logo-purple');
+        }
+    </style>
+</head>
+<body class="font-body-base text-body-base bg-background min-h-screen pt-20 flex flex-col">
+<!-- TopAppBar from JSON -->
+<header class="fixed top-0 w-full z-50 border-b-2 border-neon-lime shadow-[0_0_15px_#39FF14] bg-background/95 backdrop-blur-sm">
+<div class="flex justify-between items-center px-margin-safe h-20 w-full">
+<a class="font-section-heading text-section-heading-mobile text-neon-lime italic" href="/">DOPE</a>
+<nav class="hidden md:flex items-center gap-gutter">
+<a class="font-section-heading text-body-lg uppercase tracking-wider text-off-white hover:text-neon-lime transition-colors" href="/dispensary">Dispensary</a>
+<a class="font-section-heading text-body-lg uppercase tracking-wider text-off-white hover:text-neon-lime transition-colors" href="/tattoo">Tattoo</a>
+<a class="font-section-heading text-body-lg uppercase tracking-wider text-neon-lime font-bold border-b-2 border-neon-lime pb-1 hover:glow-neon-lime transition-all duration-300" href="/grub">Kitchen</a>
+<a class="font-section-heading text-body-lg uppercase tracking-wider text-off-white hover:text-neon-lime transition-colors" href="/flash">Flash</a>
+<a class="font-section-heading text-body-lg uppercase tracking-wider text-off-white hover:text-neon-lime transition-colors" href="/location">Location</a>
+</nav>
+<button class="bg-background border-2 border-neon-lime text-neon-lime font-label-mono text-label-mono uppercase px-4 py-2 hover:glow-neon-lime transition-all duration-300 active:scale-95 duration-100 md:hidden">
+<span class="material-symbols-outlined align-middle">menu</span>
+</button>
+<button class="hidden md:block bg-neon-lime text-surface-charcoal font-label-mono text-label-mono uppercase px-6 py-2 border-2 border-neon-lime hover:glow-neon-lime transition-all duration-300 active:scale-95 duration-100">
+                Book Now
+            </button>
+</div>
+</header>
+<main class="flex-grow">
+<!-- Hero Section using requested placeholder -->
+<section class="relative w-full h-[60vh] md:h-[70vh] flex items-center justify-center overflow-hidden border-b-4 border-logo-purple">
+<div class="absolute inset-0 bg-surface-charcoal">
+<img alt="Garage Grub counter with industrial aesthetic" class="w-full h-full object-cover opacity-60" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDf85aRvpX25ahEnfBNPecAtwFsbVjrqe59bv4nzqvwtOMarF-euYzPiHVK5hwtwszPkolQr5uCCALYzKBEijNDsL4Lg0fMYUFxWwiwvOVWryGdeF0UYBDBr2YKbCfjubX30cgzP8OMEWR-sxyXpXTlP-K7VgWIpAFqchGZpLaQ6s2nWfypDmT_EBzdufCdq8eIUs87P3C4qTCiwfZchgn5fv7WCkYImEuVS5dNUtWcJjMx51p5R-l4UtmdkRLxWa6DKRPShWT3przn"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background to-transparent"></div>
+</div>
+<div class="relative z-10 text-center px-margin-safe max-w-4xl mx-auto flex flex-col items-center">
+<div class="inline-block bg-background-black border-2 border-logo-purple px-4 py-1 mb-6 rotate-n5 shadow-[0_0_15px_#8B2BE2]">
+<span class="font-label-mono text-label-mono text-logo-purple uppercase tracking-widest">Garage Grub</span>
+</div>
+<h1 class="font-hero-display text-hero-display text-off-white uppercase mb-4 break-words text-center leading-none">MUNCHIES</h1>
+<p class="font-body-lg text-body-lg text-muted-grey max-w-2xl text-center">Raw street food. Industrial setup. No bullshit ingredients. Grab a bite while you wait.</p>
+</div>
+<!-- Floating sticker accent -->
+<div class="absolute bottom-10 right-10 md:right-20 z-20 bg-logo-purple text-surface-charcoal font-section-heading text-section-heading-mobile p-4 rotate-p8 shadow-lg border-2 border-background-black">
+                100% BEEF
+            </div>
+</section>
+<!-- Marquee Ticker -->
+<div class="w-full overflow-hidden bg-background-black border-y-2 border-logo-purple py-3 flex whitespace-nowrap relative z-20">
+<div class="animate-marquee inline-block font-label-mono text-label-mono text-logo-purple uppercase tracking-[0.2em]">
+<span class="mx-8">ð¥ KITCHEN OPEN TIL LATE</span>
+<span class="mx-8">ð NEW SMASH BURGERS AVAILABLE</span>
+<span class="mx-8">â BADASS COFFEE BREWING</span>
+<span class="mx-8">ð¥ KITCHEN OPEN TIL LATE</span>
+<span class="mx-8">ð NEW SMASH BURGERS AVAILABLE</span>
+<span class="mx-8">â BADASS COFFEE BREWING</span>
+<span class="mx-8">ð¥ KITCHEN OPEN TIL LATE</span>
+<span class="mx-8">ð NEW SMASH BURGERS AVAILABLE</span>
+<span class="mx-8">â BADASS COFFEE BREWING</span>
+</div>
+</div>
+<!-- Menu Section -->
+<section class="py-section-gap-mobile md:py-section-gap px-margin-safe bg-background">
+<div class="max-w-7xl mx-auto">
+<!-- Category: Burgers (Bento Style Layout) -->
+<div class="mb-section-gap-mobile">
+<div class="flex items-center gap-4 mb-8">
+<span class="material-symbols-outlined text-logo-purple text-4xl" style="font-variation-settings: 'FILL' 1;">lunch_dining</span>
+<h2 class="font-section-heading text-section-heading-mobile md:text-section-heading text-off-white uppercase border-b-4 border-logo-purple inline-block pb-2">Smash Burgers</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter">
+<!-- Featured Item -->
+<div class="col-span-1 md:col-span-8 bg-surface-charcoal border-t-2 border-logo-purple relative overflow-hidden group hover:glow-logo-purple transition-all duration-300">
+<div class="absolute inset-0 bg-background-black opacity-40 group-hover:opacity-20 transition-opacity"></div>
+<div class="p-8 relative z-10 flex flex-col h-full justify-between min-h-[300px]">
+<div>
+<div class="flex justify-between items-start mb-4">
+<h3 class="font-section-heading text-[32px] text-off-white uppercase">The Dope Classic</h3>
+<span class="font-label-mono text-label-mono text-logo-purple bg-surface-variant px-3 py-1 border border-logo-purple">R120</span>
+</div>
+<p class="font-body-base text-body-base text-muted-grey max-w-md">Double 100g pure beef smash patties, double cheddar, house pickles, raw onion, and our signature Dope sauce on a toasted brioche bun.</p>
+</div>
+<div class="mt-6">
+<span class="inline-block bg-background-black border border-surface-variant px-2 py-1 font-label-mono text-[12px] text-muted-grey mr-2 mb-2">Bestseller</span>
+<span class="inline-block bg-background-black border border-surface-variant px-2 py-1 font-label-mono text-[12px] text-muted-grey mr-2 mb-2">Messy</span>
+</div>
+</div>
+</div>
+<!-- Secondary Items in column -->
+<div class="col-span-1 md:col-span-4 flex flex-col gap-gutter">
+<div class="flex-1 bg-surface-charcoal border-t-2 border-surface-variant hover:border-logo-purple p-6 flex flex-col justify-between transition-colors">
+<div>
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-section-heading text-[24px] text-off-white uppercase">Cheese Boy</h3>
+<span class="font-label-mono text-label-mono text-logo-purple">R95</span>
+</div>
+<p class="font-body-base text-body-base text-muted-grey text-sm">Single patty, triple cheese, ketchup, mustard.</p>
+</div>
+</div>
+<div class="flex-1 bg-surface-charcoal border-t-2 border-surface-variant hover:border-logo-purple p-6 flex flex-col justify-between transition-colors">
+<div>
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-section-heading text-[24px] text-off-white uppercase">Spicy Mother</h3>
+<span class="font-label-mono text-label-mono text-logo-purple">R110</span>
+</div>
+<p class="font-body-base text-body-base text-muted-grey text-sm">Single patty, pepper jack, jalapeÃ±o relish, hot mayo.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Split Section: Snacks & Drinks -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-gutter mb-section-gap-mobile">
+<!-- Snacks List -->
+<div class="bg-surface-charcoal border-l-4 border-logo-purple p-8">
+<div class="flex items-center gap-4 mb-6">
+<span class="material-symbols-outlined text-logo-purple text-3xl" style="font-variation-settings: 'FILL' 1;">tapas</span>
+<h2 class="font-section-heading text-[32px] text-off-white uppercase">Snacks / Sides</h2>
+</div>
+<div class="space-y-6">
+<div class="flex justify-between items-baseline border-b border-surface-variant pb-2 border-dashed">
+<div>
+<h4 class="font-label-mono text-label-mono text-off-white uppercase">Dirty Fries</h4>
+<p class="font-body-base text-[14px] text-muted-grey mt-1">Cheese sauce, bacon bits, jalapeÃ±os</p>
+</div>
+<span class="font-label-mono text-label-mono text-logo-purple ml-4">R65</span>
+</div>
+<div class="flex justify-between items-baseline border-b border-surface-variant pb-2 border-dashed">
+<div>
+<h4 class="font-label-mono text-label-mono text-off-white uppercase">Plain Jane Fries</h4>
+<p class="font-body-base text-[14px] text-muted-grey mt-1">Skin-on fries with rosemary salt</p>
+</div>
+<span class="font-label-mono text-label-mono text-logo-purple ml-4">R35</span>
+</div>
+<div class="flex justify-between items-baseline border-b border-surface-variant pb-2 border-dashed">
+<div>
+<h4 class="font-label-mono text-label-mono text-off-white uppercase">Onion Rings</h4>
+<p class="font-body-base text-[14px] text-muted-grey mt-1">Beer battered, served with ranch</p>
+</div>
+<span class="font-label-mono text-label-mono text-logo-purple ml-4">R45</span>
+</div>
+</div>
+</div>
+<!-- Coffee & Drinks -->
+<div class="bg-surface-charcoal border-l-4 border-logo-purple p-8">
+<div class="flex items-center gap-4 mb-6">
+<span class="material-symbols-outlined text-logo-purple text-3xl" style="font-variation-settings: 'FILL' 1;">local_cafe</span>
+<h2 class="font-section-heading text-[32px] text-off-white uppercase">Caffeine &amp; Cold</h2>
+</div>
+<div class="space-y-6">
+<div class="flex justify-between items-baseline border-b border-surface-variant pb-2 border-dashed">
+<div>
+<h4 class="font-label-mono text-label-mono text-off-white uppercase">Flat White / Cappuccino</h4>
+</div>
+<span class="font-label-mono text-label-mono text-logo-purple ml-4">R35</span>
+</div>
+<div class="flex justify-between items-baseline border-b border-surface-variant pb-2 border-dashed">
+<div>
+<h4 class="font-label-mono text-label-mono text-off-white uppercase">Americano</h4>
+</div>
+<span class="font-label-mono text-label-mono text-logo-purple ml-4">R30</span>
+</div>
+<div class="flex justify-between items-baseline border-b border-surface-variant pb-2 border-dashed">
+<div>
+<h4 class="font-label-mono text-label-mono text-off-white uppercase">Sodas</h4>
+<p class="font-body-base text-[14px] text-muted-grey mt-1">Coke, Sprite, Fanta</p>
+</div>
+<span class="font-label-mono text-label-mono text-logo-purple ml-4">R25</span>
+</div>
+<div class="flex justify-between items-baseline border-b border-surface-variant pb-2 border-dashed">
+<div>
+<h4 class="font-label-mono text-label-mono text-off-white uppercase">CBD Infused Iced Tea</h4>
+</div>
+<span class="font-label-mono text-label-mono text-logo-purple ml-4">R45</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer from JSON -->
+<footer class="bg-surface-charcoal w-full bottom-0 border-t-4 border-surface-variant">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter px-margin-safe py-section-gap-mobile w-full max-w-7xl mx-auto">
+<div class="flex flex-col items-start justify-center">
+<span class="font-section-heading text-body-lg text-neon-lime mb-4">DOPE</span>
+<p class="font-label-mono text-label-mono text-muted-grey uppercase">Â© DOPE CAPE TOWN - NO UNDER 18S ALLOWED</p>
+</div>
+<div class="flex flex-col items-start md:items-center justify-center gap-4">
+<div class="flex gap-4 flex-wrap">
+<a class="font-label-mono text-label-mono uppercase text-muted-grey hover:text-off-white hover:text-graffiti-orange transition-colors focus:outline-none focus:ring-2 focus:ring-neon-lime" href="/privacy">Privacy</a>
+<a class="font-label-mono text-label-mono uppercase text-muted-grey hover:text-off-white hover:text-graffiti-orange transition-colors focus:outline-none focus:ring-2 focus:ring-neon-lime" href="/terms">Terms</a>
+<a class="font-label-mono text-label-mono uppercase text-muted-grey hover:text-off-white hover:text-graffiti-orange transition-colors focus:outline-none focus:ring-2 focus:ring-neon-lime" href="/safety">Safety</a>
+<a class="font-label-mono text-label-mono uppercase text-muted-grey hover:text-off-white hover:text-graffiti-orange transition-colors focus:outline-none focus:ring-2 focus:ring-neon-lime" href="/contact">Contact</a>
+</div>
+</div>
+<div class="flex flex-col items-start md:items-end justify-center">
+<div class="flex gap-4">
+<!-- Social placeholders -->
+<div class="w-10 h-10 border-2 border-surface-variant flex items-center justify-center hover:border-neon-lime transition-colors">
+<span class="material-symbols-outlined text-muted-grey hover:text-neon-lime">photo_camera</span>
+</div>
+</div>
+</div>
+</div>
+</footer>
+</body></html>
