@@ -1,4 +1,5 @@
 {
+  "outputDirectory": ".",
   "rewrites": [
     { "source": "/",            "destination": "/prototype/home/index.html" },
     { "source": "/dispensary",  "destination": "/prototype/dispensary/index.html" },
